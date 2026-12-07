@@ -1,9 +1,9 @@
 {
   "name": "outsource-intake",
-  "version": "1.0.0",
+  "version": "1.6.0",
   "author": {
     "name": "Grayson Chalmers",
     "url": "https://github.com/graysonchalmers"
   },
-  "description": "Runs a structured intake when someone requests an art/production asset (or batch) from outsourcing or an internal team \u2014 scope, starting materials, delivery phases, what \"good\" looks like per phase,..."
+  "description": "Turns an incoming art or production ask (a prop, character, icon batch, 3D, animation, VFX, UI or fabrication job, often a pasted Slack or email message) into a trackable Asset Request Sheet: scope,..."
 }

@@ -1,7 +1,7 @@
 ---
 name: image-decomp
 visibility: public
-description: "Decompose and decode any image: craft (palette, style, parts naming, refs, X-meets-Y pitch lines, regen prompt) + intent (engagement archetypes, Dopamine-Hook + Authenticity-Gap). Also reviews rendered output and before/after comparisons. Analyze, decode, or reverse-engineer any image."
+description: "Decompose and decode any image: craft (palette, style, parts naming, refs, X-meets-Y pitch lines, regen prompt) + intent (engagement archetypes, Dopamine-Hook + Authenticity-Gap). Also reviews rendered output and before/after comparisons. Analyze, decode, or reverse-engineer any image. Use when asked to decode, break down or reverse-engineer an image, name its parts or style, or get a regen prompt from it. Not for a pass/fail verdict on rendered work against a stated vision (use a dedicated vision-review skill if one is installed)."
 metadata:
   version: "3.3"
 ---

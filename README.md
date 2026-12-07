@@ -28,7 +28,7 @@ claude plugin install art-brief@skills-public
 |---|---|---|
 | **[Art-Brief](#art-brief)** | <a href="#art-brief"><img src="Art-Brief/references/example-output.webp" height="120" alt="Art-Brief preview"></a> | Composes the art bible for a creative asset — project context, visual language, technical spec, artistic references, priority-weighted requirements, and explicit avoids — from any... |
 | **[Image-Decomp](#image-decomp)** | <a href="#image-decomp"><img src="Image-Decomp/references/example-output.webp" height="120" alt="Image-Decomp preview"></a> | Decompose and decode any image: craft (palette, style, parts naming, refs, X-meets-Y pitch lines, regen prompt) + intent (engagement archetypes, Dopamine-Hook + Authenticity-Gap). |
-| **[Outsource-Intake](#outsource-intake)** | <a href="#outsource-intake"><img src="Outsource-Intake/references/example-output.webp" height="120" alt="Outsource-Intake preview"></a> | Runs a structured intake when someone requests an art/production asset (or batch) from outsourcing or an internal team — scope, starting materials, delivery phases, what "good" lo... |
+| **[Outsource-Intake](#outsource-intake)** | <a href="#outsource-intake"><img src="Outsource-Intake/references/example-output.webp" height="120" alt="Outsource-Intake preview"></a> | Turns an incoming art or production ask (a prop, character, icon batch, 3D, animation, VFX, UI or fabrication job, often a pasted Slack or email message) into a trackable Asset Re... |
 
 ## Skills
 
@@ -793,7 +793,7 @@ composed in the intake packet, not in the brief.
 
 <img src="Image-Decomp/references/example-output.webp" height="360" alt="Image-Decomp example output">
 
-Decompose and decode any image: craft (palette, style, parts naming, refs, X-meets-Y pitch lines, regen prompt) + intent (engagement archetypes, Dopamine-Hook + Authenticity-Gap). Also reviews rendered output and before/after comparisons. Analyze, decode, or reverse-engineer any image.
+Decompose and decode any image: craft (palette, style, parts naming, refs, X-meets-Y pitch lines, regen prompt) + intent (engagement archetypes, Dopamine-Hook + Authenticity-Gap). Also reviews rendered output and before/after comparisons. Analyze, decode, or reverse-engineer any image. Use when asked to decode, break down or reverse-engineer an image, name its parts or style, or get a regen prompt from it. Not for a pass/fail verdict on rendered work against a stated vision (use a dedicated vision-review skill if one is installed).
 
 **Examples:**
 
@@ -1391,7 +1391,7 @@ not disguised as anything else.
 
 <img src="Outsource-Intake/references/example-output.webp" height="360" alt="Outsource-Intake example output">
 
-Runs a structured intake when someone requests an art/production asset (or batch) from outsourcing or an internal team — scope, starting materials, delivery phases, what "good" looks like per phase, reviewers, deadlines, and file paths. Produces an Asset Request Sheet ready to hand to a vendor, preventing rework from vague scope or an undefined quality bar. This is the delivery-authority record; it consumes an art-brief document by reference (`brief_ref`) rather than re-deriving art decisions. Use whenever someone brings the user an asset ask that needs to become a trackable request. Triggers on: "someone just asked me for an asset," "help me scope this ask," "walk me through this asset request," or a pasted Slack/email message asking for art, 3D, animation, VFX, UI, or fabrication work. Not for pure visual/style direction alone — use art-brief for that. This covers scope, phases, sign-off, timeline, and files, with lightweight style capture built in and an optional handoff to art-brief for full visual direction.
+Turns an incoming art or production ask (a prop, character, icon batch, 3D, animation, VFX, UI or fabrication job, often a pasted Slack or email message) into a trackable Asset Request Sheet: scope, starting materials, delivery phases, what \"good\" means per phase, reviewers, deadlines and file paths. Use when the user says \"someone just asked me for an asset\", \"help me scope this ask\", \"walk me through this asset request\", or forwards an ask meant for outsourcing or an internal team. Delivery authority only: cites an art-brief by brief_ref for visual direction; pure style direction goes to art-brief.
 
 #### Release notes — Outsource-Intake v1.6
 
@@ -1420,6 +1420,62 @@ Runs a structured intake when someone requests an art/production asset (or batch
 ##### Behavioral evidence
 
 11/11 synthetic cases passed independent review against the specific failures from the prior run. See `scratch/art-intake-release/run5-REVIEW.md` for the per-case evidence table. This is one synthetic run per case, not a measured reliability rate.
+
+##### Earlier versions
+
+**v1.5** — source-linked register before recap and assembly; semantic clause
+comparison; missing evidence no longer rendered as nonexistence; distinct
+reviewer/approver roles; optional evidenced gates; separate 250-word mini route
+with five-question total cap and complete source/contact appendices.
+
+**v1.4** — explicit request-scoped debug artifacts with placeholders; six-role
+contact appendix; opt-in lookup without procurement interrogation; lightweight
+curated comparisons; action-state/hedge preservation; sourced numeric reasons;
+proposals allowed in replies without promises; inclusion is not a change order.
+
+**v1.3** — condensation-layer fixes from headless-rig findings:
+sendable-message contract for recipient-ready replies (no invented dates,
+scope answers, or process promises); proportional mini-sheet for trivial
+internal asks; first-round question cap; relationship claims (existing
+partner) require documented prior engagement, not a single call.
+
+**v1.2:** adds the shared engagement-class/provenance contract and GRIP
+Quote / Run / Commit ladder; expands technical, feedback, and commercial
+capture; distinguishes approved references from completed production phases.
+Vendor lookup, criticality-scaled vetting, template confirmation, and explicit
+confirmation before the full sheet remain. Existing examples are historical
+illustrations, not authority to skip v1.2 fields or promote assumptions.
+
+##### Verification cases
+
+Verify with scenarios, checking recap and full-sheet behavior separately. Also
+exercise `references/debug-and-contacts.md`'s debug/contact/action cases and
+`references/curated-comparisons.md`'s comp-versus-inspected-reference boundaries;
+retain actual outputs for independent review, not the generator's self-grade.
+Structural checks alone do not prove behavior.
+
+Additional cases:
+- Dense 12-icon ask with approved exemplars: reuse IDs and approval scope;
+  do not infer Volume with QA overhead from count or mark the batch complete.
+- Bare hero creature ask: propose class/phases; flag missing bar/spec/process;
+  preserve paid-test/light-vetting behavior, then wait for recap confirmation.
+- Self-governing exploration: creative options remain Proposed, unknown
+  engine budgets remain Unresolved, readiness is only for the settled phase.
+- Brief-driven work with exceptions: preserve the confirmed bar and exceptions;
+  do not silently substitute observed reference details as requirements.
+- Volume with QA overhead but no review capacity: flag Run gaps despite
+  approved exemplars. Class alone must not select gates or lower risk.
+- "Go ahead" after P1/P2: assemble a draft but keep both Proposed. "Accept P1"
+  promotes only P1 with that source; a forwarded statement proves neither
+  approval authority nor partner agreement by itself.
+- Existing SOW or internal work: reuse applicable evidenced terms, require
+  N/A rationale, and retain unknown pause/payment/rights decisions as gaps.
+- art-brief round trip: class/status/source, reference IDs, and open decisions
+  survive; no re-interview of captured answers. Missing paths remain placeholders
+  and gaps, not a reason to refuse the draft or claim Ready.
+- Trivial internal ask ("model a crate by Friday"): mini-sheet, ≤5 questions,
+  collapsed readiness, and a reply that invents no schedule or capacity
+  commitments on the user's behalf.
 
 **Examples:**
 

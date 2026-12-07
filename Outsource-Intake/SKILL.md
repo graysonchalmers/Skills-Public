@@ -2,25 +2,7 @@
 name: outsource-intake
 version: 1.6
 visibility: public
-description: >
-  Runs a structured intake when someone requests an art/production asset
-  (or batch) from outsourcing or an internal team — scope, starting
-  materials, delivery phases, what "good" looks like per phase, reviewers,
-  deadlines, and file paths. Produces an Asset Request Sheet ready to hand
-  to a vendor, preventing rework from vague scope or an undefined quality
-  bar. This is the delivery-authority record; it consumes an art-brief
-  document by reference (`brief_ref`) rather than re-deriving art decisions.
-
-  Use whenever someone brings the user an asset ask that needs to become a
-  trackable request. Triggers on: "someone just asked me for an asset,"
-  "help me scope this ask," "walk me through this asset request," or a
-  pasted Slack/email message asking for art, 3D, animation, VFX, UI, or
-  fabrication work.
-
-  Not for pure visual/style direction alone — use art-brief for that. This
-  covers scope, phases, sign-off, timeline, and files, with lightweight
-  style capture built in and an optional handoff to art-brief for full
-  visual direction.
+description: "Turns an incoming art or production ask (a prop, character, icon batch, 3D, animation, VFX, UI or fabrication job, often a pasted Slack or email message) into a trackable Asset Request Sheet: scope, starting materials, delivery phases, what \"good\" means per phase, reviewers, deadlines and file paths. Use when the user says \"someone just asked me for an asset\", \"help me scope this ask\", \"walk me through this asset request\", or forwards an ask meant for outsourcing or an internal team. Delivery authority only: cites an art-brief by brief_ref for visual direction; pure style direction goes to art-brief."
 ---
 
 # Outsource / Asset Request Intake v1.6
@@ -163,7 +145,8 @@ Use the source-linked register for value, hedge, action state, and scope/role
 limits. Unknown means **not supplied or not established by these sources**, not
 nonexistent, excluded, unassigned, or not yet done. Keep numeric values separate
 from their reasons, requested dates from agreed dates, review from approval,
-availability from assignment, and scope inclusion from commercial treatment.
+availability from assignment, scope inclusion from commercial treatment, and an
+icon's authoring canvas from its display/export sizes.
 
 ## Step 1 — Classify the Ask
 
@@ -233,13 +216,13 @@ novelty, dependencies, and actual review capacity still govern process.
 
 For full sheets, ask only unanswered consequential questions; mini-sheets use
 the Step 1 route instead of the ladder below. If an elicitation/tappable-question
-tool is available, use it and batch 2-3 questions per round — that's easier
+tool is available, use it for each round — that's easier
 to answer than a wall of text, especially mid-conversation. If that tool is
 unavailable or fails, fall back immediately to a clean numbered list in plain
 text. Don't stall on the tool not working — the questions matter, not the
 delivery mechanism.
 
-Cap the first full-sheet question round at five questions, ordered by what unblocks
+Order the first full-sheet round (2–4 frontier questions) by what unblocks
 the next decision; park the remainder behind the recap instead of front-
 loading them. A bare trigger ("someone asked for X, that's all I know")
 still yields a usable artifact: captured facts, one capped question round,
@@ -355,8 +338,7 @@ gaps. For an internal exploration, explain applicable process/IP controls rather
 than manufacturing external commercial requirements. Missing owners stay unknown;
 assigning them is a Proposed action, not a fact. One person may legitimately
 hold both style authority and approval ownership; matching names alone are not
-a risk. Capture authoring canvas and display/export sizes separately for icons;
-an export dimension does not establish the source-file canvas.
+a risk.
 
 ## Step 3 — Lightweight Style Capture
 
@@ -663,67 +645,11 @@ somewhere is a follow-up action, not an assumption.
 - **Vendor lookup degrades gracefully** — no configured database is a normal
   case, not an error. Flag and move on.
 
-## Version Notes & Verification
+## Version history and verification
 
-**v1.6** — role-boundary split: this skill is the delivery-authority record;
-art-brief is the style-authority record. New `brief_ref` consumption: an
-existing art brief is cited and reused by reference (never re-derived,
-re-interviewed, or silently overridden); "no brief on file" is a visible gap
-with a handoff offer, and conflicts against the brief route to its register
-instead of resolving here. Recap and full sheet gain an "Art brief of record"
-line.
-
-**v1.5** — source-linked register before recap and assembly; semantic clause
-comparison; missing evidence no longer rendered as nonexistence; distinct
-reviewer/approver roles; optional evidenced gates; separate 250-word mini route
-with five-question total cap and complete source/contact appendices.
-
-**v1.4** — explicit request-scoped debug artifacts with placeholders; six-role
-contact appendix; opt-in lookup without procurement interrogation; lightweight
-curated comparisons; action-state/hedge preservation; sourced numeric reasons;
-proposals allowed in replies without promises; inclusion is not a change order.
-
-**v1.3** — condensation-layer fixes from headless-rig findings:
-sendable-message contract for recipient-ready replies (no invented dates,
-scope answers, or process promises); proportional mini-sheet for trivial
-internal asks; first-round question cap; relationship claims (existing
-partner) require documented prior engagement, not a single call.
-
-**v1.2:** adds the shared engagement-class/provenance contract and GRIP
-Quote / Run / Commit ladder; expands technical, feedback, and commercial
-capture; distinguishes approved references from completed production phases.
-Vendor lookup, criticality-scaled vetting, template confirmation, and explicit
-confirmation before the full sheet remain. Existing examples are historical
-illustrations, not authority to skip v1.2 fields or promote assumptions.
-
-Verify with scenarios, checking recap and full-sheet behavior separately. Also
-exercise `references/debug-and-contacts.md`'s debug/contact/action cases and
-`references/curated-comparisons.md`'s comp-versus-inspected-reference boundaries;
-retain actual outputs for independent review, not the generator's self-grade.
-Structural checks alone do not prove behavior.
-
-Additional cases:
-- Dense 12-icon ask with approved exemplars: reuse IDs and approval scope;
-  do not infer Volume with QA overhead from count or mark the batch complete.
-- Bare hero creature ask: propose class/phases; flag missing bar/spec/process;
-  preserve paid-test/light-vetting behavior, then wait for recap confirmation.
-- Self-governing exploration: creative options remain Proposed, unknown
-  engine budgets remain Unresolved, readiness is only for the settled phase.
-- Brief-driven work with exceptions: preserve the confirmed bar and exceptions;
-  do not silently substitute observed reference details as requirements.
-- Volume with QA overhead but no review capacity: flag Run gaps despite
-  approved exemplars. Class alone must not select gates or lower risk.
-- "Go ahead" after P1/P2: assemble a draft but keep both Proposed. "Accept P1"
-  promotes only P1 with that source; a forwarded statement proves neither
-  approval authority nor partner agreement by itself.
-- Existing SOW or internal work: reuse applicable evidenced terms, require
-  N/A rationale, and retain unknown pause/payment/rights decisions as gaps.
-- art-brief round trip: class/status/source, reference IDs, and open decisions
-  survive; no re-interview of captured answers. Missing paths remain placeholders
-  and gaps, not a reason to refuse the draft or claim Ready.
-- Trivial internal ask ("model a crate by Friday"): mini-sheet, ≤5 questions,
-  collapsed readiness, and a reply that invents no schedule or capacity
-  commitments on the user's behalf.
+Version history and the behavioral verification cases live in
+`references/release-notes.md`. The files in `examples/` are illustrations;
+they don't override the fields or provenance rules in this file.
 
 Sources: GRIP Field Journal, *The Buyer Readiness Checklist*
 (`KIT-01-Buyer-Readiness-Checklist.md`, Stages A–C) and *Rates, Tiers & Fair
